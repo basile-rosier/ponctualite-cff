@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_sbb__ist_daten
+    description: One row per train stop on an operating day, renamed and typed.
+    columns:
+      - name: operating_date
+        description: Operating day the row belongs to.
+        data_tests:
+          - not_null
+      - name: actual_arrival_status
+        description: Quality of actual_arrival_at.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['REAL', 'PROGNOSE', 'UNBEKANNT']
+      - name: journey_id
+        description: Unique identifier of the train journey.
+        data_tests:
+          - not_null
+      - name: stop_name
+        description: Name of the train stop.
+        data_tests:
+          - not_null
+      - name: line_name
+        description: Name of the train line.
+        data_tests:
+          - not_null
+      - name: raw_arrival_delay_seconds
+        description: Unprocessed arrival delay in seconds.
+        ## Note: This column is not tested for null values because it may be null for pass-through stops.
+      - name: scheduled_departure_at
+        description: Scheduled departure time of the train.
+        ## Note: This column is not tested for null values because it may be null for pass-through stops.
+      - name: actual_departure_at
+        description: Actual departure time of the train.
+        ## Note: This column is not tested for null values because it may be null for pass-through stops.
+      - name: actual_departure_status
+        description: Quality of actual_departure_at.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['REAL', 'PROGNOSE', 'UNBEKANNT']
+      - name: stop_id
+        description: Station identifier (BPUIC).
+        data_tests:
+          - not_null
+      - name: operator_code
+        description: Code of the train operator.
+        data_tests:
+          - not_null
+      - name: train_category
+        description: Category of the train.
+        data_tests:
+          - not_null
+      - name: is_cancelled
+        description: Indicates if the train is cancelled.
+        data_tests:
+          - not_null
+      - name: is_pass_through
+        description: Indicates if the train is a pass-through stop.
+        data_tests:
+          - not_null
+      - name: is_additional_train
+        description: Indicates if the train is an additional train.
+        data_tests:
+          - not_null
+      - name: source_file
+        description: The file from which the data was sourced.
+        data_tests:
+          - not_null
