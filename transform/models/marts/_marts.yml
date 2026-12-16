@@ -31,6 +31,10 @@ models:
         description: Number of stops at the station, cancelled or not. Denominator of cancelled_share.
       - name: cancelled_share
         description: Share of all stops at the station that were cancelled, between 0 and 1.
+      - name: first_operating_date
+        description: First operating day with data for the station.
+      - name: last_operating_date
+        description: Last operating day with data for the station.
       - name: has_enough_data
         description: >
           True if the station has at least 50 measured arrivals.

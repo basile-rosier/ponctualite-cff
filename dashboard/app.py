@@ -6,10 +6,7 @@ import pandas as pd
 import streamlit as st
 
 # Build the path from this file, so the app works wherever it is launched from.
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
-MARTS_DIR = DATA_DIR / "marts"
-# One raw file per operating day, named YYYY-MM-DD.parquet: gives the period covered.
-RAW_DIR = DATA_DIR / "raw"
+MARTS_DIR = Path(__file__).resolve().parent.parent / "data" / "marts"
 # French-speaking Switzerland, bilingual FR and VS included (same as the marts).
 CANTONS = ["VD", "NE", "GE", "JU", "FR", "VS"]
 
@@ -31,10 +28,10 @@ def load_marts(stations_mtime: float, lines_mtime: float) -> tuple[pd.DataFrame,
 
 st.title("Ponctualité des trains en Suisse romande")
 
-stations, lines = load_marts(STATIONS_FILE.stat().st_mtime, LINES_FILE.stat().st_mtime)
+all_stations, lines = load_marts(STATIONS_FILE.stat().st_mtime, LINES_FILE.stat().st_mtime)
 
 selected_cantons = st.sidebar.multiselect("Cantons", CANTONS, default=CANTONS)
-stations = stations[stations["canton_code"].isin(selected_cantons)]
+stations = all_stations[all_stations["canton_code"].isin(selected_cantons)]
 
 # Key figures recomputed from the sums, not averaged over stations:
 # a station with one train must not weigh as much as Lausanne.
@@ -74,7 +71,33 @@ st.bar_chart(
     sort="-late_pct",  # least punctual station on top
 )
 
-st.dataframe(stations)
+with st.expander("Toutes les gares"):
+    st.dataframe(
+        stations.sort_values("late_share", ascending=False).assign(
+            late_pct=lambda df: df["late_share"] * 100,
+            cancelled_pct=lambda df: df["cancelled_share"] * 100,
+            avg_delay_min=lambda df: df["avg_delay_seconds"] / 60,
+        ),
+        hide_index=True,
+        column_order=[
+            "stop_name",
+            "canton_code",
+            "late_pct",
+            "avg_delay_min",
+            "cancelled_pct",
+            "measured_arrivals",
+            "has_enough_data",
+        ],
+        column_config={
+            "stop_name": "Gare",
+            "canton_code": "Canton",
+            "late_pct": st.column_config.NumberColumn("En retard", format="%.1f %%"),
+            "avg_delay_min": st.column_config.NumberColumn("Retard moyen", format="%.1f min"),
+            "cancelled_pct": st.column_config.NumberColumn("Arrêts supprimés", format="%.1f %%"),
+            "measured_arrivals": "Arrivées mesurées",
+            "has_enough_data": "Assez de données",
+        },
+    )
 
 st.subheader("Classement des lignes")
 # Only numbered lines (not e.g. "EC / EC", which mixes unrelated trains)
@@ -114,8 +137,12 @@ st.dataframe(
     },
 )
 
-days = sorted(path.stem for path in RAW_DIR.glob("*.parquet"))
-period = f"du {days[0]} au {days[-1]} ({len(days)} jours)" if days else "période inconnue"
+# Period read from the mart itself, not from the raw files: if a dbt test fails,
+# the workflow pushes the raw day but not the marts, and the caption must not
+# announce a day the figures do not contain. Taken before the canton filter.
+first_day = all_stations["first_operating_date"].min()
+last_day = all_stations["last_operating_date"].max()
+period = f"du {first_day:%d.%m.%Y} au {last_day:%d.%m.%Y}"
 st.caption(
     "Source : CFF / opentransportdata.swiss, données réelles (Ist-Daten) "
     f"et référentiel des arrêts (DiDok). Période couverte : {period}. "
