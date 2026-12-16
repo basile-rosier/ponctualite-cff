@@ -31,3 +31,40 @@ models:
         description: >
           True if the station has at least 50 measured arrivals.
           Only these stations are ranked in the dashboard.
+
+  - name: mart_line_punctuality
+    description: >
+      One row per train line (train_category + line_name) in French-speaking
+      Switzerland (VD, NE, GE, JU, FR, VS), with its punctuality over all
+      collected days. Only the line's stops in these cantons are counted.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "train_category || ' ' || line_name"
+    columns:
+      - name: train_category
+        description: Category of the train, e.g. IC, IR, RE or S.
+        data_tests:
+          - not_null
+      - name: line_name
+        description: Name of the line, e.g. IC1 or S2.
+        data_tests:
+          - not_null
+      - name: served_stations
+        description: Number of distinct stations of the line in French-speaking Switzerland.
+      - name: measured_arrivals
+        description: Number of arrivals with a measured actual time (status REAL).
+      - name: late_arrivals
+        description: Number of measured arrivals 3 minutes late or more.
+      - name: late_share
+        description: Share of measured arrivals that are late, between 0 and 1.
+      - name: avg_delay_seconds
+        description: Average arrival delay of measured arrivals, in seconds.
+      - name: p90_delay_seconds
+        description: 90% of measured arrivals have a delay below this value, in seconds.
+      - name: cancelled_stops
+        description: Number of cancelled stops on the line.
+      - name: has_enough_data
+        description: >
+          True if the line has at least 50 measured arrivals.
+          Only these lines are ranked in the dashboard.
