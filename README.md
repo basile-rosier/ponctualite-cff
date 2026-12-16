@@ -44,9 +44,11 @@ flowchart LR
 
 Found on the first days; each one becomes a dbt test.
 
-- `an_versp_sek` (arrival delay in seconds) has the **opposite sign** to
-  "actual minus scheduled" and rarely matches it. Delays are recomputed from
-  the timestamps instead.
+- `an_versp_sek` (arrival delay in seconds) is "scheduled minus actual", the
+  **opposite sign** of a delay. On measured arrivals it matches the recomputed
+  delay exactly, sign aside (116,948 of 116,954 rows), but it keeps the
+  midnight date error (about -24 h on a night train). It is not used: delays
+  are recomputed from the timestamps instead.
 - Actual times have a status: `REAL`, `PROGNOSE` (forecast), `UNBEKANNT`
   (unknown) or empty. Only `REAL` values measure punctuality.
 - Cancelled stops (`faellt_aus_tf`) and pass-throughs (`durchfahrt_tf`) must

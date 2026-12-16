@@ -27,7 +27,10 @@ models:
         data_tests:
           - not_null
       - name: raw_arrival_delay_seconds
-        description: Unprocessed arrival delay in seconds.
+        description: >
+          Arrival delay from the source (an_versp_sek), with the opposite sign
+          (scheduled minus actual) and still carrying the midnight date error.
+          Do not use it: use arrival_delay_seconds in int_stop_delays instead.
         ## Note: This column is not tested for null values because it may be null for pass-through stops.
       - name: scheduled_departure_at
         description: Scheduled departure time of the train.
