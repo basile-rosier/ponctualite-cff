@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: mart_station_punctuality
+    description: >
+      One row per station in French-speaking Switzerland (VD, NE, GE, JU, FR, VS),
+      with its punctuality over all collected days. Read by the dashboard.
+    columns:
+      - name: stop_id
+        description: Stop number (BPUIC).
+        data_tests:
+          - unique
+          - not_null
+      - name: stop_name
+        description: Name of the station.
+      - name: canton_code
+        description: Two-letter canton of the station.
+      - name: measured_arrivals
+        description: Number of arrivals with a measured actual time (status REAL).
+      - name: late_arrivals
+        description: Number of measured arrivals 3 minutes late or more.
+      - name: late_share
+        description: Share of measured arrivals that are late, between 0 and 1.
+      - name: avg_delay_seconds
+        description: Average arrival delay of measured arrivals, in seconds.
+      - name: p90_delay_seconds
+        description: 90% of measured arrivals have a delay below this value, in seconds.
+      - name: cancelled_stops
+        description: Number of cancelled stops at the station.
+      - name: has_enough_data
+        description: >
+          True if the station has at least 50 measured arrivals.
+          Only these stations are ranked in the dashboard.
