@@ -33,6 +33,7 @@ select
     avg_delay_seconds,
     p90_delay_seconds,
     cancelled_stops,
+    all_stops,
     -- Share of all stops (measured or not) that were cancelled.
     cancelled_stops / all_stops as cancelled_share,
     -- With few measured arrivals, one late train swings late_share a lot, so the

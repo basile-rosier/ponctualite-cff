@@ -27,6 +27,8 @@ models:
         description: 90% of measured arrivals have a delay below this value, in seconds.
       - name: cancelled_stops
         description: Number of cancelled stops at the station.
+      - name: all_stops
+        description: Number of stops at the station, cancelled or not. Denominator of cancelled_share.
       - name: cancelled_share
         description: Share of all stops at the station that were cancelled, between 0 and 1.
       - name: has_enough_data
@@ -62,6 +64,8 @@ models:
         description: 90% of measured arrivals have a delay below this value, in seconds.
       - name: cancelled_stops
         description: Number of cancelled stops on the line.
+      - name: all_stops
+        description: Number of stops on the line, cancelled or not. Denominator of cancelled_share.
       - name: cancelled_share
         description: Share of all stops of the line that were cancelled, between 0 and 1.
       - name: has_enough_data

@@ -34,6 +34,7 @@ select
     avg_delay_seconds,
     p90_delay_seconds,
     cancelled_stops,
+    all_stops,
     -- Share of all stops (measured or not) that were cancelled.
     cancelled_stops / all_stops as cancelled_share,
     -- Same rule as mart_station_punctuality: lines with few measured arrivals
