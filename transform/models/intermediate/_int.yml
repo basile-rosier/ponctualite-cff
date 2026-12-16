@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_stop_delays
+    description: >
+      One row per train stop (pass-throughs removed), with arrival and
+      departure delays computed from measured times. Cancelled trains are kept.
+    columns:
+      - name: arrival_delay_seconds
+        description: >
+          Actual minus scheduled arrival time, in seconds. Null unless
+          actual_arrival_status is REAL.
+      - name: departure_delay_seconds
+        description: >
+          Actual minus scheduled departure time, in seconds. Null unless
+          actual_departure_status is REAL.
+      - name: is_late_arrival
+        description: >
+          True if the arrival delay is 3 minutes (180 seconds) or more,
+          the SBB punctuality threshold. Null when the arrival delay is null.
