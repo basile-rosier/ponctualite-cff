@@ -17,7 +17,8 @@ line_counts as (
         -- avg and quantile_cont ignore nulls, so only measured arrivals count.
         avg(arrival_delay_seconds)                               as avg_delay_seconds,
         quantile_cont(arrival_delay_seconds, 0.9)                as p90_delay_seconds,
-        count(*) filter (where is_cancelled)                     as cancelled_stops
+        count(*) filter (where is_cancelled)                     as cancelled_stops,
+        count(*)                                                 as all_stops
     from stop_delays
     group by train_category, line_name
 )
@@ -33,7 +34,12 @@ select
     avg_delay_seconds,
     p90_delay_seconds,
     cancelled_stops,
+    -- Share of all stops (measured or not) that were cancelled.
+    cancelled_stops / all_stops as cancelled_share,
     -- Same rule as mart_station_punctuality: lines with few measured arrivals
     -- are kept in the table but not ranked by the dashboard.
-    measured_arrivals >= 50 as has_enough_data
+    measured_arrivals >= 50 as has_enough_data,
+    -- Trains without a line number repeat their category as line_name (e.g. EC / EC):
+    -- such a "line" mixes unrelated trains, so the dashboard does not rank it.
+    line_name <> train_category as has_line_number
 from line_counts

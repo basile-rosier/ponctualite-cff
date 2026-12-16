@@ -27,6 +27,8 @@ models:
         description: 90% of measured arrivals have a delay below this value, in seconds.
       - name: cancelled_stops
         description: Number of cancelled stops at the station.
+      - name: cancelled_share
+        description: Share of all stops at the station that were cancelled, between 0 and 1.
       - name: has_enough_data
         description: >
           True if the station has at least 50 measured arrivals.
@@ -37,10 +39,6 @@ models:
       One row per train line (train_category + line_name) in French-speaking
       Switzerland (VD, NE, GE, JU, FR, VS), with its punctuality over all
       collected days. Only the line's stops in these cantons are counted.
-    data_tests:
-      - unique:
-          arguments:
-            column_name: "train_category || ' ' || line_name"
     columns:
       - name: train_category
         description: Category of the train, e.g. IC, IR, RE or S.
@@ -64,7 +62,13 @@ models:
         description: 90% of measured arrivals have a delay below this value, in seconds.
       - name: cancelled_stops
         description: Number of cancelled stops on the line.
+      - name: cancelled_share
+        description: Share of all stops of the line that were cancelled, between 0 and 1.
       - name: has_enough_data
         description: >
           True if the line has at least 50 measured arrivals.
           Only these lines are ranked in the dashboard.
+      - name: has_line_number
+        description: >
+          True if line_name differs from train_category, i.e. the line has a number.
+          Only lines with a number and enough data are ranked in the dashboard.

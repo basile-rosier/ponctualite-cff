@@ -16,7 +16,8 @@ station_counts as (
         -- avg and quantile_cont ignore nulls, so only measured arrivals count.
         avg(arrival_delay_seconds)                               as avg_delay_seconds,
         quantile_cont(arrival_delay_seconds, 0.9)                as p90_delay_seconds,
-        count(*) filter (where is_cancelled)                     as cancelled_stops
+        count(*) filter (where is_cancelled)                     as cancelled_stops,
+        count(*)                                                 as all_stops
     from stop_delays
     group by stop_id, stop_name, canton_code
 )
@@ -32,6 +33,8 @@ select
     avg_delay_seconds,
     p90_delay_seconds,
     cancelled_stops,
+    -- Share of all stops (measured or not) that were cancelled.
+    cancelled_stops / all_stops as cancelled_share,
     -- With few measured arrivals, one late train swings late_share a lot, so the
     -- dashboard only ranks stations with enough data. Small stations are kept,
     -- not deleted: the table stays complete (a station missing from it would look
