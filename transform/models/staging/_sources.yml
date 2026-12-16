@@ -11,3 +11,15 @@ sources:
         description: One row per train stop (or pass-through) on a given operating day.
         config:
           external_location: "read_parquet('../data/raw/*.parquet', filename = true, union_by_name = true)"
+
+  - name: didok
+    description: >
+      Official reference of Swiss stops (DiDok service points), one row per
+      stop valid on the download day, with its canton and municipality.
+      Downloaded by ingest/fetch_stops.py from data.sbb.ch.
+      Source: SBB / opentransportdata.swiss.
+    tables:
+      - name: stops
+        description: One row per Swiss stop (about 31,000).
+        config:
+          external_location: "read_parquet('../data/reference/stops.parquet')"

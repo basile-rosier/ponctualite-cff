@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_didok__stops
+    description: One row per Swiss stop, with its canton and municipality.
+    columns:
+      - name: stop_id
+        description: Stop number (BPUIC), the key to join with stg_sbb__ist_daten.
+        data_tests:
+          - unique
+          - not_null
+      - name: stop_name
+        description: Official name of the stop.
+      - name: canton_code
+        description: Two-letter canton abbreviation, e.g. VD or GE.
+      - name: canton_name
+        description: Full canton name.
+      - name: municipality_name
+        description: Municipality the stop belongs to.

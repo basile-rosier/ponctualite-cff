@@ -18,3 +18,9 @@ models:
         description: >
           True if the arrival delay is 3 minutes (180 seconds) or more,
           the SBB punctuality threshold. Null when the arrival delay is null.
+      - name: canton_code
+        description: >
+          Two-letter canton of the stop, from stg_didok__stops. Null for stops
+          abroad (and a few Swiss stops missing from the reference).
+      - name: municipality_name
+        description: Municipality of the stop, from stg_didok__stops. Null for stops abroad.

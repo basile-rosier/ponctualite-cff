@@ -5,6 +5,10 @@ with stops as (
     where not is_pass_through
 ),
 
+stop_reference as (
+    select * from {{ ref('stg_didok__stops') }}
+),
+
 delays as (
     select
         *,
@@ -19,6 +23,12 @@ delays as (
 )
 
 select
-    *,
-    arrival_delay_seconds >= 180 as is_late_arrival  -- SBB threshold: 3 minutes
+    delays.*,
+    delays.arrival_delay_seconds >= 180 as is_late_arrival,  -- SBB threshold: 3 minutes
+    stop_reference.canton_code,
+    stop_reference.municipality_name
 from delays
+-- Left join: stops abroad have no canton but must stay in this general model.
+-- stop_id is unique in stg_didok__stops, so the join cannot duplicate rows.
+left join stop_reference
+    on delays.stop_id = stop_reference.stop_id
