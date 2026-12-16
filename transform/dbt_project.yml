@@ -1,0 +1,16 @@
+name: ponctualite_cff
+version: "1.0.0"
+profile: ponctualite_cff
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  ponctualite_cff:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

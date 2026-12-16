@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: sbb
+    description: >
+      Raw SBB actual data (Ist-Daten), one Parquet file per operating day,
+      collected daily by ingest/fetch_day.py from data.sbb.ch.
+      Source: SBB / opentransportdata.swiss.
+    tables:
+      - name: ist_daten
+        description: One row per train stop (or pass-through) on a given operating day.
+        config:
+          external_location: "read_parquet('../data/raw/*.parquet', filename = true, union_by_name = true)"

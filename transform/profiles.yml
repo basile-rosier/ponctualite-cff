@@ -1,0 +1,8 @@
+# Local DuckDB file, created on first run (ignored by git).
+ponctualite_cff:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: cff.duckdb
+      threads: 4
