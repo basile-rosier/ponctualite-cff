@@ -1,11 +1,51 @@
 version: 2
 
+# Columns inherited from staging use the doc blocks in models/_docs.md.
 models:
   - name: int_stop_delays
     description: >
       One row per train stop (pass-throughs removed), with arrival and
       departure delays computed from measured times. Cancelled trains are kept.
     columns:
+      # Inherited from stg_sbb__ist_daten
+      - name: operating_date
+        description: '{{ doc("operating_date") }}'
+      - name: journey_id
+        description: '{{ doc("journey_id") }}'
+      - name: scheduled_arrival_at
+        description: '{{ doc("scheduled_arrival_at") }}'
+      - name: stop_name
+        description: '{{ doc("stop_name") }}'
+      - name: line_name
+        description: '{{ doc("line_name") }}'
+      - name: actual_arrival_at
+        description: '{{ doc("actual_arrival_at") }}'
+      - name: actual_arrival_status
+        description: '{{ doc("actual_arrival_status") }}'
+      - name: raw_arrival_delay_seconds
+        description: '{{ doc("raw_arrival_delay_seconds") }}'
+      - name: scheduled_departure_at
+        description: '{{ doc("scheduled_departure_at") }}'
+      - name: actual_departure_at
+        description: '{{ doc("actual_departure_at") }}'
+      - name: actual_departure_status
+        description: '{{ doc("actual_departure_status") }}'
+      - name: stop_id
+        description: '{{ doc("stop_id") }}'
+      - name: operator_code
+        description: '{{ doc("operator_code") }}'
+      - name: train_category
+        description: '{{ doc("train_category") }}'
+      - name: is_cancelled
+        description: '{{ doc("is_cancelled") }}'
+      - name: is_pass_through
+        description: '{{ doc("is_pass_through") }} Always false here: pass-throughs are removed.'
+      - name: is_additional_train
+        description: '{{ doc("is_additional_train") }}'
+      - name: source_file
+        description: '{{ doc("source_file") }}'
+
+      # Added by this model
       - name: arrival_delay_seconds
         description: >
           Actual minus scheduled arrival time, in seconds. Null unless
