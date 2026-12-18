@@ -1,5 +1,7 @@
 # Ponctualité CFF
 
+**[Live dashboard →](https://cff-ponctualite.streamlit.app/)**
+
 How punctual are Swiss trains, really? This project turns raw SBB (CFF) actual
 departure and arrival times into clean, tested tables and a dashboard, with a
 focus on French-speaking Switzerland.
@@ -7,8 +9,25 @@ focus on French-speaking Switzerland.
 It is an **analytics engineering** project: the interesting part is not the
 chart, it is making messy operational data trustworthy.
 
-> Status: **collecting data** (daily since 13 December 2026). Models and
-> dashboard are in progress.
+> Status: data collected daily since 13 December 2026. Models and dashboard
+> are live. Findings are **provisional** until more days are collected.
+
+## Findings
+
+- **The S30/S31 regional lines are among the least punctual in French-speaking
+  Switzerland:** 14.6% and 14.5% of their arrivals are 3 minutes late or more,
+  against about 9% for InterRegio, InterCity and RegioExpress trains. These two
+  lines serve Lausanne – Palézieux – Romont – Fribourg and the Broye towards
+  Payerne and Yverdon; the least punctual stations with enough data (Bossière,
+  Vauderens, Cugy FR, Moreillon, Corcelles-Sud) are all on them.
+- **Their bigger problem is cancellations:** about 5.4% of their stops were
+  cancelled, against 1.0–2.9% for RegioExpress, InterRegio and InterCity
+  trains (the closest single line is IC1, at 4.8%). A cancelled train never
+  counts as late, so the punctuality rate alone understates how unreliable
+  these lines are.
+
+Based on 4 days of data (13 to 16 December 2026); to be confirmed as more days
+are collected.
 
 ## Pipeline
 
