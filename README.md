@@ -49,6 +49,8 @@ flowchart LR
 
 ## Models
 
+![dbt lineage graph: two sources, two staging models, one intermediate model, two marts](docs/lineage.png)
+
 - **Staging** renames and types the source columns, and fixes actual times
   recorded one day too early (see pitfalls below).
 - **Intermediate** (`int_stop_delays`) drops pass-throughs, computes arrival
