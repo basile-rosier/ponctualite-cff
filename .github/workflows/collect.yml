@@ -1,11 +1,13 @@
 name: Collect daily data
 
 # data.sbb.ch only keeps the previous day, so a missed day is lost.
-# Two runs a day: the second one is a safety net and does nothing if the
-# first one already saved the day.
+# SBB publishes the previous day around 08:45 UTC. GitHub often starts
+# scheduled runs hours late, so there are three runs a day: the later ones
+# are safety nets and do nothing if the day is already saved.
 on:
   schedule:
     - cron: "15 10 * * *"
+    - cron: "40 12 * * *"
     - cron: "15 16 * * *"
   workflow_dispatch:
 
